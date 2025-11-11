@@ -1,0 +1,97 @@
+.header {
+  padding: 30px 0;
+  background-color: $color-white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  $root: &;
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__logo {
+    display: flex;
+    margin: 0 20px 0 0;
+
+    svg {
+      width: 238px;
+      height: 12px;
+    }
+  }
+
+  &__menu {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(171.29deg, #1919EF 0%, #060698 100%);;
+    padding: 100px 30px 30px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity $transition-300 0.2s;
+
+    &-item {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: transform $transition-300, opacity $transition-300;
+    }
+
+    &-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style-type: none;
+    }
+
+    &-link {
+      color: $color-white;
+      font-size: 32px;
+      line-height: 36px;
+      font-weight: 300;
+      text-transform: uppercase;
+    }
+  }
+
+  &--open {
+
+    #{$root}__menu {
+      opacity: 1;
+      pointer-events: all;
+  
+      &-item {
+        display: block;
+        opacity: 1;
+        transform: translateX(0px);
+        
+        &:nth-child(1) {
+          transition: transform $transition-300 0.6s, opacity $transition-300 0.6s;
+        }
+        &:nth-child(2) {
+          transition: transform $transition-300 0.7s, opacity $transition-300 0.7s;
+        }
+        &:nth-child(3) {
+          transition: transform $transition-300 0.8s, opacity $transition-300 0.8s;
+        }
+        &:nth-child(4) {
+          transition: transform $transition-300 0.9s, opacity $transition-300 0.9s;
+        }
+        &:nth-child(5) {
+          transition: transform $transition-300 1s, opacity $transition-300 1s;
+        }
+      }
+    }
+  }
+}

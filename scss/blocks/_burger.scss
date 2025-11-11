@@ -1,0 +1,58 @@
+.burger {
+  background-color: transparent;
+  padding: 0;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  width: 32px;
+  position: relative;
+  z-index: 20;
+  cursor: pointer;
+  $root: &;
+
+  .header--open & {
+
+    &__icon {
+      &::before {
+        top: 14px;
+        transform: rotate(45deg);
+        background-color: $color-white;
+        transition: top $transition-300, transform $transition-300 0.3s, background-color $transition-300;
+      }
+      &::after {
+        bottom: 14px;
+        transform: rotate(-45deg);
+        background-color: $color-white;
+        transition: bottom $transition-300, transform $transition-300 0.3s, background-color $transition-300;
+      }
+    }
+  }
+
+  &__icon {
+    &::before {
+      content: "";
+      position: absolute;
+      width: 32px;
+      height: 4px;
+      background-color: $color-black;
+      top: 9px;
+      left: 0;
+      transform: unset;
+      transition: top $transition-300 0.3s, transform $transition-300, background-color $transition-300;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      width: 32px;
+      height: 4px;
+      background-color: $color-black;
+      bottom: 9px;
+      left: 0;
+      transform: unset;
+      transition: bottom $transition-300 0.3s, transform $transition-300, background-color $transition-300;
+    }
+  }
+}
